@@ -4,11 +4,12 @@ import { MESSAGE_REPOSITORY_TOKEN } from './domain/repositories/message.reposito
 import { PrismaMessageRepository } from './infrastructure/repositories/prisma-message.repository';
 import { SendMessageHandler } from './application/commands/send-message/send-message.handler';
 import { GetChatMessagesHandler } from './application/queries/get-chat-messages/get-chat-messages.handler';
+import { DeleteMessageHandler } from './application/commands/delete-message/delete-message.handler';
 import { MessagesController } from './presentation/controllers/messages.controller';
 import { ChatsModule } from '../chats/chats.module';
 import { AuthModule } from '../auth/auth.module';
 
-const CommandHandlers = [SendMessageHandler];
+const CommandHandlers = [SendMessageHandler, DeleteMessageHandler];
 const QueryHandlers = [GetChatMessagesHandler];
 
 @Module({

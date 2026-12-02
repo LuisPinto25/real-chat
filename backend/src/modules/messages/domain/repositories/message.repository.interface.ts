@@ -11,6 +11,10 @@ export abstract class IMessageRepository {
     chatId: string,
     limit?: number,
   ): Promise<MessageEntity[]>;
+
+  abstract findById(id: string): Promise<MessageEntity | null>;
+
+  abstract delete(id: string): Promise<void>;
 }
 
 export const MESSAGE_REPOSITORY_TOKEN = 'IMessageRepository';

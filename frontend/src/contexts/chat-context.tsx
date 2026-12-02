@@ -26,6 +26,7 @@ interface ChatContextType {
   typingMap: Record<string, string>;
   setActiveChatId: (id: string | null) => void;
   sendMessage: (content: string) => Promise<void>;
+  deleteMessage: (messageId: string) => Promise<void>;
   createDirectChat: (targetUserId: string) => Promise<Chat>;
   createGroupChat: (name: string, participantIds: string[]) => Promise<Chat>;
   sendTyping: () => void;
@@ -105,16 +106,17 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     fetchChats,
   });
 
-  const { sendMessage, createDirectChat, createGroupChat } = useChatActions({
-    user,
-    socket,
-    status,
-    activeChatId,
-    setActiveChatId,
-    setChats,
-    setMessages,
-    stopTyping,
-  });
+  const { sendMessage, createDirectChat, createGroupChat, deleteMessage } =
+    useChatActions({
+      user,
+      socket,
+      status,
+      activeChatId,
+      setActiveChatId,
+      setChats,
+      setMessages,
+      stopTyping,
+    });
 
   const activeChat = chats.find((c) => c.id === activeChatId) || null;
 
@@ -125,6 +127,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         activeChat,
         activeChatId,
         messages,
+        deleteMessage,
         isLoadingChats,
         isLoadingMessages,
         typingMap,

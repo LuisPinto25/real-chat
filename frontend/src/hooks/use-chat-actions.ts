@@ -7,6 +7,7 @@ import {
   sendMessageAction,
   createDirectChatAction,
   createGroupChatAction,
+  deleteMessageAction,
 } from '@/actions/chats';
 
 interface UseChatActionsOptions {
@@ -59,6 +60,12 @@ export function useChatActions({
     },
     [activeChatId, user, stopTyping, socket, status, setMessages],
   );
+
+  const deleteMessage = async (messageId: string) => {
+    if (!activeChatId) return;
+    await deleteMessageAction(activeChatId, messageId);
+    setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
+  };
 
   const createDirectChat = useCallback(
     async (targetUserId: string): Promise<Chat> => {
@@ -118,6 +125,7 @@ export function useChatActions({
 
   return {
     sendMessage,
+    deleteMessage,
     createDirectChat,
     createGroupChat,
   };

@@ -7,6 +7,23 @@ import { MessageEntity } from '../../domain/entities/message.entity';
 export class PrismaMessageRepository implements IMessageRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  async findById(id: string): Promise<MessageEntity | null> {
+    const message = await this.prisma.message.findUnique({
+      where: { id },
+      include: {
+        sender: {
+          select: { id: true, name: true, email: true, avatar: true },
+        },
+      },
+    });
+
+    return message ? this.mapPrismaMessageToEntity(message) : null;
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.prisma.message.delete({ where: { id } });
+  }
+
   private mapPrismaMessageToEntity(msg: any): MessageEntity {
     return new MessageEntity(
       msg.id,
